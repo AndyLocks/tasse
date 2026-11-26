@@ -42,3 +42,9 @@ void ignore_free(IgnoreSpace *space)
   free(space->ignore_list);
   free(space);
 }
+
+void ignore_safe_free(IgnoreSpace *space)
+{
+  if (space != nullptr)
+    ignore_free(space);
+}
