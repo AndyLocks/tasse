@@ -1,0 +1,19 @@
+#pragma once
+
+// Owner must free the *list
+
+typedef struct IgnoreSpace IgnoreSpace;
+
+// Separator: \n
+[[gnu::nonnull]]
+[[deprecated("Use utils instead")]]
+extern IgnoreSpace *ignore_from(char *list);
+
+[[gnu::nonnull]]
+extern bool ignore(IgnoreSpace *space, const char *name);
+
+[[gnu::nonnull]]
+extern void ignore_free(IgnoreSpace *space);
+
+[[gnu::error("Not supported. Use helper instead")]]
+extern void ignore_add(IgnoreSpace *space, const char *name);

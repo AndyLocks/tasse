@@ -1,0 +1,16 @@
+file(GLOB_RECURSE TESTS CONFIGURE_DEPENDS
+  "${CMAKE_CURRENT_SOURCE_DIR}/*.c"
+)
+
+message(STATUS "Adding tests:")
+foreach(TEST IN LISTS TESTS)
+  get_filename_component(TEST_NAME "${TEST}" NAME_WE)
+  add_executable("${TEST_NAME}" "${TEST}")
+  add_test(
+    NAME "${TEST_NAME}"
+    COMMAND $<TARGET_FILE:${TEST_NAME}>
+    WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/data"
+  )
+
+  message(STATUS "|   ${TEST_NAME}: ${TEST}")
+endforeach()
