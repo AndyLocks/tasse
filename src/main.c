@@ -58,14 +58,14 @@ int main(int argc, char *argv[])
 
   if (st1.st_dev == st2.st_dev && st1.st_ino == st2.st_ino) {
     fprintf(stderr,
-            "Trying to copy the template to the template directory: stopping\n");
+            "Trying to copy the template [%s] to the template directory [%s]: stopping\n", src, target);
     ignore_safe_free(space);
     free(target_fullpath);
     return 1;
   }
 
   if (!stat(target_fullpath, &st2)) {
-    fprintf(stderr, "The target directory already exists: stopping\n");
+    fprintf(stderr, "The target directory [%s] already exists: stopping\n", target_fullpath);
     ignore_safe_free(space);
     free(target_fullpath);
     return 1;
@@ -73,7 +73,7 @@ int main(int argc, char *argv[])
 
   if (st1.st_dev == st2.st_dev && st1.st_ino == st2.st_ino) {
     fprintf(stderr,
-            "The template directory and the target directory are the same files: stopping\n");
+            "The template directory [%s] and the target directory [%s] are the same files: stopping\n", src, target_fullpath);
     ignore_safe_free(space);
     free(target_fullpath);
     return 1;

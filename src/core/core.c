@@ -46,7 +46,7 @@ int cp(const char *src_path, const char *target_path)
         fprintf(stderr, "Skipping %s\n", src_fullpath);
       }
     } else {
-      printf("Copy [%s] to [%s]\n", src_fullpath, target_fullpath);
+      printf("%s -> %s\n", src_fullpath, target_fullpath);
       if (copy_file(src_fullpath, target_fullpath) == -1) {
         fprintf(stderr, "Skipping %s\n", src_fullpath);
       }
