@@ -1,4 +1,5 @@
 #include "core.h"
+#include "../../src/utils/io.h"
 #include "../utils/file_names.h"
 #include <dirent.h>
 #include <errno.h>
@@ -44,6 +45,22 @@ int cp(const char *src_path, const char *target_path)
     if (entry->d_type == DT_DIR) {
       if (cp(src_fullpath, target_fullpath)) {
         fprintf(stderr, "Skipping %s\n", src_fullpath);
+      }
+    } else if (entry->d_type == DT_LNK) {
+      int result = copy_link(src_fullpath, target_fullpath);
+
+      if (result == 2)
+        print_errno_and_exit("Cannot get information about the link [%s]", src_fullpath);
+
+      if (result == 3)
+        print_errno_and_exit("Cannot read the link [%s]", src_fullpath);
+
+      if (result == 4)
+        print_errno_and_exit("Cannot copy the link [%s -> %s]", src_fullpath,
+                             target_fullpath);
+      if (result == 1) {
+        fprintf(stderr, "Error allocating buffer\n");
+        exit(1);
       }
     } else {
       printf("%s -> %s\n", src_fullpath, target_fullpath);
