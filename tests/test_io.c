@@ -1,4 +1,4 @@
-#include "../src/io.c"
+#include "../src/utils/file_names.c"
 #include <assert.h>
 #include <stdio.h>
 #include <string.h>
