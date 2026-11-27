@@ -23,16 +23,15 @@ int main(int argc, char *argv[])
   char *fullpath = file_concat(src, ".tasseignore");
 
   IgnoreSpace *space = ignore_from_file(fullpath, ioerr_set);
-  core_set_space(space);
+  if (space == nullptr) {
+    print_and_exit();
+  } else {
+    core_set_space(space);
+  }
 
   free(fullpath);
 
-  if (space == nullptr) {
-    print_and_exit();
-  }
-
   struct stat st1, st2;
-
   if (stat(target, &st1) == -1) {
     perror("Error opening target");
     ignore_safe_free(space);

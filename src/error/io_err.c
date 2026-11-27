@@ -1,13 +1,15 @@
 #include "io_err.h"
+#include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 static int error = 0;
 
-void ioerr_set(int errno)
+void ioerr_set(int _errno)
 {
-  error = errno;
+  error = _errno;
+  errno = 0;
 }
 
 int ioerr_get()
@@ -17,8 +19,25 @@ int ioerr_get()
 
 void print_and_exit()
 {
-  if (error == 0) return;
+  if (error == 0)
+    return;
 
   fprintf(stderr, "IO Error: %s\n", strerror(error));
+  exit(error);
+}
+
+void print_all_and_exit()
+{
+  if (error == 0 && errno == 0)
+    return;
+
+  if (error) {
+    fprintf(stderr, "IO Error: %s\n", strerror(error));
+  }
+
+  if (errno) {
+    fprintf(stderr, "IO Error: %s\n", strerror(errno));
+  }
+
   exit(error);
 }

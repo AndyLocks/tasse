@@ -9,9 +9,12 @@ IgnoreSpace *ignore_from_file(char *path, void (*handler)(int))
   FILE *file = fopen(path, "r");
 
   if (file == NULL) {
-    if (errno == ENOENT) return NULL;
+    if (errno == ENOENT)
+      return NULL;
 
     handler(errno);
+    errno = 0;
+
     return NULL;
   }
 
@@ -26,11 +29,17 @@ IgnoreSpace *ignore_from_file(char *path, void (*handler)(int))
   if (ferror(file)) {
     free(ignore_list);
     handler(errno);
+    errno = 0;
     fclose(file);
     return NULL;
   }
 
-  fclose(file);
+  if (fclose(file)) {
+    handler(errno);
+    errno = 0;
+
+    return NULL;
+  }
 
   ignore_list[read] = '\0';
 

@@ -2,7 +2,6 @@
 #include "../../src/utils/io.h"
 #include "../utils/file_names.h"
 #include <dirent.h>
-#include <errno.h>
 #include <stdio.h>
 #include <string.h>
 #include <sys/stat.h>
@@ -20,15 +19,14 @@ int cp(const char *src_path, const char *target_path)
 {
   DIR *dir = opendir(src_path);
   if (dir == nullptr) {
-    fprintf(stderr, "Failed to open the directory named [%s]: %s\n", src_path,
-            strerror(errno));
+    print_errno("Failed to open the directory named [%s]", src_path);
 
     return 1;
   }
 
   if (mkdir(target_path, 0755)) {
-    fprintf(stderr, "Failed creating directory [%s]: %s\n", target_path,
-            strerror(errno));
+    print_errno("Failed creating directory [%s]", target_path);
+
     return 1;
   }
 
@@ -50,7 +48,8 @@ int cp(const char *src_path, const char *target_path)
       int result = copy_link(src_fullpath, target_fullpath);
 
       if (result == 2)
-        print_errno_and_exit("Cannot get information about the link [%s]", src_fullpath);
+        print_errno_and_exit("Cannot get information about the link [%s]",
+                             src_fullpath);
 
       if (result == 3)
         print_errno_and_exit("Cannot read the link [%s]", src_fullpath);
@@ -74,8 +73,8 @@ int cp(const char *src_path, const char *target_path)
   }
 
   if (closedir(dir) != 0) {
-    fprintf(stderr, "Failed to close the directory named [%s]: %s\n", src_path,
-            strerror(errno));
+    print_errno("Failed to close the directory named [%s]", src_path);
+
     return 1;
   }
 
