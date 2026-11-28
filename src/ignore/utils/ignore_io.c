@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-IgnoreSpace *ignore_from_file(char *path, void (*handler)(int))
+IgnoreSpace *ignore_from_file(const char *path, void (*handler)(int))
 {
   FILE *file = fopen(path, "r");
 

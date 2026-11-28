@@ -5,11 +5,10 @@
 typedef struct IgnoreSpace IgnoreSpace;
 
 // Separator: \n
-[[gnu::nonnull]]
-[[deprecated("Use utils instead")]]
+[[gnu::nonnull, deprecated("Use utils instead"), gnu::access(read_only, 1)]]
 extern IgnoreSpace *ignore_from(char *list);
 
-[[gnu::nonnull]]
+[[gnu::nonnull, gnu::access(read_only, 1), gnu::access(read_only, 2)]]
 extern bool ignore(IgnoreSpace *space, const char *name);
 
 [[gnu::nonnull]]

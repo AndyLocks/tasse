@@ -1,5 +1,5 @@
 #pragma once
 #include "../ignore.h"
 
-[[gnu::nonnull]]
-extern IgnoreSpace *ignore_from_file(char *path, void (*handler)(int));
+[[gnu::nonnull, gnu::access(read_only, 1)]]
+extern IgnoreSpace *ignore_from_file(const char *path, void (*handler)(int));

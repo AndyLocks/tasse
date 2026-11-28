@@ -27,6 +27,9 @@ target_compile_options(tasse PRIVATE
   -Wall
   -Wextra
   -Wpedantic
+  -Wstringop-overflow
+  -Wuninitialized
+  -Wunused
   -fsanitize=address
   -fsanitize=undefined
   >
@@ -41,6 +44,9 @@ target_compile_options(tasse PRIVATE
   -Wall
   -Wextra
   -Wpedantic
+  -Wstringop-overflow
+  -Wuninitialized
+  -Wunused
   -fsanitize=address
   -fsanitize=undefined
   >
