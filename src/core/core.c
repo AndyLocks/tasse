@@ -4,12 +4,22 @@
 #include "../utils/file_names.h"
 #include <dirent.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
 
 typedef struct dirent ENT;
 
 static IgnoreSpace *space = nullptr;
+
+static void close_dir(DIR **dir)
+{
+  if (*dir == nullptr)
+    return;
+
+  closedir(*dir);
+  *dir = nullptr;
+}
 
 void core_set_space(IgnoreSpace *_space)
 {
@@ -18,7 +28,7 @@ void core_set_space(IgnoreSpace *_space)
 
 int cp(const char *src_path, const char *target_path)
 {
-  DIR *dir = opendir(src_path);
+  DIR *dir [[gnu::cleanup(close_dir)]] = opendir(src_path);
   if (dir == nullptr) {
     print_errno("Failed to open the directory named [%s]", src_path);
 
@@ -70,12 +80,6 @@ int cp(const char *src_path, const char *target_path)
         fprintf(stderr, "Skipping %s\n", src_fullpath);
       }
     }
-  }
-
-  if (closedir(dir) != 0) {
-    print_errno("Failed to close the directory named [%s]", src_path);
-
-    return 1;
   }
 
   return 0;
