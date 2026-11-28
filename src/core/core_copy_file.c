@@ -3,18 +3,26 @@
 #include <stdio.h>
 #include <string.h>
 
+static void close_file(FILE **file)
+{
+  if (*file == nullptr)
+    return;
+
+  fclose(*file);
+  *file = nullptr;
+}
+
 int copy_file(const char *src, const char *target)
 {
-  FILE *source = fopen(src, "rb");
+  FILE *source [[gnu::cleanup(close_file)]] = fopen(src, "rb");
   if (!source) {
     fprintf(stderr, "Cannot open the file [%s]: %s\n", src, strerror(errno));
     return 1;
   }
 
-  FILE *destination = fopen(target, "wb");
+  FILE *destination [[gnu::cleanup(close_file)]] = fopen(target, "wb");
   if (!destination) {
     fprintf(stderr, "Cannot open the file [%s]: %s\n", src, strerror(errno));
-    fclose(source);
     return 1;
   }
 
@@ -33,16 +41,6 @@ int copy_file(const char *src, const char *target)
 
   if (ferror(source)) {
     fprintf(stderr, "Error reading [%s]: %s\n", src, strerror(errno));
-    result = 1;
-  }
-
-  if (fclose(destination) != 0) {
-    perror("Close destination");
-    result = 1;
-  }
-
-  if (fclose(source) != 0) {
-    perror("Close source");
     result = 1;
   }
 
