@@ -6,6 +6,10 @@ message(STATUS "Adding tests:")
 foreach(TEST IN LISTS TESTS)
   get_filename_component(TEST_NAME "${TEST}" NAME_WE)
   add_executable("${TEST_NAME}" "${TEST}")
+  target_compile_definitions("${TEST_NAME}" PRIVATE
+    DEBUG
+    APP_NAME="${PROJECT_NAME}${TEST_NAME}"
+  )
   add_test(
     NAME "${TEST_NAME}"
     COMMAND $<TARGET_FILE:${TEST_NAME}>

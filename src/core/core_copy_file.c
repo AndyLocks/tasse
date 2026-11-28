@@ -16,13 +16,13 @@ int copy_file(const char *src, const char *target)
 {
   FILE *source [[gnu::cleanup(close_file)]] = fopen(src, "rb");
   if (!source) {
-    fprintf(stderr, "Cannot open the file [%s]: %s\n", src, strerror(errno));
+    fprintf(stderr, APP_NAME ": cannot open the file [%s]: %s\n", src, strerror(errno));
     return 1;
   }
 
   FILE *destination [[gnu::cleanup(close_file)]] = fopen(target, "wb");
   if (!destination) {
-    fprintf(stderr, "Cannot open the file [%s]: %s\n", src, strerror(errno));
+    fprintf(stderr, APP_NAME ": cannot open the file [%s]: %s\n", src, strerror(errno));
     return 1;
   }
 
@@ -33,14 +33,14 @@ int copy_file(const char *src, const char *target)
 
   while ((bytes = fread(buffer, 1, sizeof(buffer), source)) > 0) {
     if (fwrite(buffer, 1, bytes, destination) != bytes) {
-      fprintf(stderr, "Error writing to [%s]: %s\n", target, strerror(errno));
+      fprintf(stderr, APP_NAME ": error writing to [%s]: %s\n", target, strerror(errno));
       result = 1;
       break;
     }
   }
 
   if (ferror(source)) {
-    fprintf(stderr, "Error reading [%s]: %s\n", src, strerror(errno));
+    fprintf(stderr, APP_NAME ": error reading [%s]: %s\n", src, strerror(errno));
     result = 1;
   }
 

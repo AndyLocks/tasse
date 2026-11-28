@@ -33,7 +33,7 @@ int main(int argc, char *argv[])
 
   struct stat st1, st2;
   if (stat(target, &st1) == -1) {
-    perror("Error opening target");
+    perror(APP_NAME ": error opening target");
     return 1;
   }
 
@@ -41,31 +41,34 @@ int main(int argc, char *argv[])
           file_concat(target, name);
 
   if (stat(src, &st1) == -1) {
-    perror("Error opening source directory");
+    perror(APP_NAME ": error opening source directory");
     return 1;
   }
 
   if (stat(target, &st2) == -1) {
-    perror("Error opening source directory");
+    perror(APP_NAME ": error opening source directory");
     return 1;
   }
 
   if (st1.st_dev == st2.st_dev && st1.st_ino == st2.st_ino) {
     fprintf(stderr,
-            "Trying to copy the template [%s] to the template directory [%s]: stopping\n",
+            APP_NAME
+            ": trying to copy the template [%s] to the template directory [%s]: stopping\n",
             src, target);
     return 1;
   }
 
   if (!stat(target_fullpath, &st2)) {
-    fprintf(stderr, "The target directory [%s] already exists: stopping\n",
+    fprintf(stderr,
+            APP_NAME ": the target directory [%s] already exists: stopping\n",
             target_fullpath);
     return 1;
   }
 
   if (st1.st_dev == st2.st_dev && st1.st_ino == st2.st_ino) {
     fprintf(stderr,
-            "The template directory [%s] and the target directory [%s] are the same files: stopping\n",
+            APP_NAME
+            ": the template directory [%s] and the target directory [%s] are the same files: stopping\n",
             src, target_fullpath);
     return 1;
   }

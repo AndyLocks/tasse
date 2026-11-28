@@ -17,7 +17,13 @@ file(GLOB_RECURSE SOURCES
 add_executable(${PROJECT_NAME} ${SOURCES})
 
 target_compile_definitions(tasse PRIVATE
+  $<$<CONFIG:Debug>:APP_NAME="${PROJECT_NAME}">
   $<$<CONFIG:Debug>:DEBUG>
+
+  $<$<CONFIG:Release>:APP_NAME="${PROJECT_NAME}">
+
+  $<$<CONFIG:DRelease>:APP_NAME="${PROJECT_NAME}">
+  $<$<CONFIG:DRelease>:DEBUG>
 )
 
 target_compile_options(tasse PRIVATE

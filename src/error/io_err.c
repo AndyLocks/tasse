@@ -22,7 +22,7 @@ void print_and_exit()
   if (error == 0)
     return;
 
-  fprintf(stderr, "IO Error: %s\n", strerror(error));
+  fprintf(stderr, APP_NAME ": IO Error: %s\n", strerror(error));
   exit(error);
 }
 
@@ -32,11 +32,11 @@ void print_all_and_exit()
     return;
 
   if (error) {
-    fprintf(stderr, "IO Error: %s\n", strerror(error));
+    fprintf(stderr, APP_NAME ": IO Error: %s\n", strerror(error));
   }
 
   if (errno) {
-    fprintf(stderr, "IO Error: %s\n", strerror(errno));
+    fprintf(stderr, APP_NAME ": IO Error: %s\n", strerror(errno));
   }
 
   exit(error);
