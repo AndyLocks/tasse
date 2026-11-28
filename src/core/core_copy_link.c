@@ -1,3 +1,4 @@
+#include "../utils/memory.h"
 #include "core.h"
 #include <stddef.h>
 #include <stdlib.h>
@@ -13,22 +14,18 @@ int copy_link(const char *src, const char *target)
   }
 
   size_t size = st.st_size + 1;
-  char *buf = malloc(size);
+  char *buf [[gnu::cleanup(clean_char)]] = malloc(size);
 
   if (buf == nullptr)
     return 1;
 
-  if (readlink(src, buf, size) == -1) {
-    free(buf);
+  if (readlink(src, buf, size) == -1)
     return 3;
-  }
+
   buf[size - 1] = '\0';
 
-  if (symlink(buf, target)) {
-    free(buf);
+  if (symlink(buf, target))
     return 4;
-  }
 
-  free(buf);
   return 0;
 }

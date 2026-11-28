@@ -1,5 +1,6 @@
 #include "core.h"
 #include "../../src/utils/io.h"
+#include "../../src/utils/memory.h"
 #include "../utils/file_names.h"
 #include <dirent.h>
 #include <stdio.h>
@@ -37,8 +38,10 @@ int cp(const char *src_path, const char *target_path)
         !strcmp(entry->d_name, ".tasseignore"))
       continue;
 
-    char *src_fullpath = file_concat(src_path, entry->d_name);
-    char *target_fullpath = file_concat(target_path, entry->d_name);
+    char *src_fullpath [[gnu::cleanup(clean_char)]] =
+            file_concat(src_path, entry->d_name);
+    char *target_fullpath [[gnu::cleanup(clean_char)]] =
+            file_concat(target_path, entry->d_name);
 
     if (entry->d_type == DT_DIR) {
       if (cp(src_fullpath, target_fullpath)) {
@@ -67,9 +70,6 @@ int cp(const char *src_path, const char *target_path)
         fprintf(stderr, "Skipping %s\n", src_fullpath);
       }
     }
-
-    free(src_fullpath);
-    free(target_fullpath);
   }
 
   if (closedir(dir) != 0) {

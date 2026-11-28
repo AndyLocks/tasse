@@ -8,14 +8,14 @@ IgnoreSpace *ignore_from_file(const char *path, void (*handler)(int))
 {
   FILE *file = fopen(path, "r");
 
-  if (file == NULL) {
+  if (file == nullptr) {
     if (errno == ENOENT)
-      return NULL;
+      return nullptr;
 
     handler(errno);
     errno = 0;
 
-    return NULL;
+    return nullptr;
   }
 
   fseek(file, 0, SEEK_END);
@@ -31,14 +31,15 @@ IgnoreSpace *ignore_from_file(const char *path, void (*handler)(int))
     handler(errno);
     errno = 0;
     fclose(file);
-    return NULL;
+    return nullptr;
   }
 
   if (fclose(file)) {
+    free(ignore_list);
     handler(errno);
     errno = 0;
 
-    return NULL;
+    return nullptr;
   }
 
   ignore_list[read] = '\0';
