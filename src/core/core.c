@@ -76,7 +76,7 @@ int cp(const char *src_path, const char *target_path)
       }
     } else {
       printf("%s -> %s\n", src_fullpath, target_fullpath);
-      if (copy_file(src_fullpath, target_fullpath) == -1) {
+      if (copy_file(src_fullpath, target_fullpath)) {
         fprintf(stderr, APP_NAME ": skipping %s\n", src_fullpath);
       }
     }
