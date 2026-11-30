@@ -88,6 +88,10 @@ static int copy_template(FILE *src, FILE *target)
         char_array_add(array, c);
 
         if (c == ']') {
+          if (close) {
+            RELEASE;
+            break;
+          }
           close = true;
           continue;
         }
