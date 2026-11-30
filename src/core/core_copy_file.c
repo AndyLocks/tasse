@@ -1,6 +1,8 @@
+#include "../utils/dyn_char_array_all.h"
 #include "../utils/file_names.h"
 #include "core.h"
 #include <errno.h>
+#include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -12,6 +14,14 @@ static void close_file(FILE **file)
 
   fclose(*file);
   *file = nullptr;
+}
+
+static void clear_char_array(CharArray **array)
+{
+  if (array == nullptr || *array == nullptr)
+    return;
+
+  char_array_free(*array);
 }
 
 static int normal_copy(FILE *src, FILE *target)
@@ -28,50 +38,95 @@ static int normal_copy(FILE *src, FILE *target)
   return 0;
 }
 
-#define PREDICATE                                                              \
-  ((place >= 'A' && place <= 'Z') || (place >= 'a' && place <= 'z') ||         \
-   place == '_' || place == '-')
+#define PREDICATE(x)                                                           \
+  ((x >= 'A' && x <= 'Z') || (x >= 'a' && x <= 'z') || x == '_' || x == '-')
+
+#define RELEASE                                                                \
+  __extension__({                                                              \
+    size_t count = char_array_len(array);                                      \
+                                                                               \
+    if (fwrite(char_array_get(array), sizeof(char), count, target) != count) { \
+      return 1;                                                                \
+    }                                                                          \
+  })
 
 static int copy_template(FILE *src, FILE *target)
 {
   int c;
   while ((c = fgetc(src)) != EOF) {
     if (c == '{') {
-      int next = fgetc(src);
-      if (next == EOF) {
-        fputc(c, target);
+      CharArray *array [[gnu::cleanup(clear_char_array)]] = char_array_new();
 
+      if (array == nullptr) {
+        fprintf(stderr, APP_NAME ": sorry, I cannot allocate a buffer :D\n");
+        return 1;
+      }
+
+      char_array_add(array, c);
+
+      c = fgetc(src);
+      if (c == EOF) {
+        fputc('{', target);
         return 0;
       }
-      if (next != '{') {
-        fputc(c, target);
-        fputc(next, target);
+
+      char_array_add(array, c);
+
+      if (c != '[') {
+        RELEASE;
 
         continue;
       }
-      next = fgetc(src);
-      if (next == EOF) {
-        fputc('{', target);
-        fputc('{', target);
 
-        return 0;
-      }
-      if (next == '{') {
-        do {
-          fputc('{', target);
-          next = fgetc(src);
-          if (next == EOF) {
-            return 0;
+      bool close = false;
+      for (;;) {
+        c = fgetc(src);
+        if (c == EOF) {
+          RELEASE;
+        }
+
+        char_array_add(array, c);
+
+        if (c == ']') {
+          close = true;
+          continue;
+        }
+
+        if (!close && !PREDICATE(c)) {
+          RELEASE;
+
+          break;
+        }
+
+        if (close) {
+          if (c == '}') {
+            char *result = char_array_get(array);
+            result[array->len - 2] = '\0';
+            result += 2;
+
+            char *value = getenv(result);
+            if (value == nullptr)
+              break;
+
+            size_t count = strlen(value);
+            if (fwrite(value, sizeof(char), count, target) != count) {
+              return 1;
+            }
+
+            break;
+          } else {
+            RELEASE;
+
+            break;
           }
-        } while (next == '{');
-        continue;
+        }
       }
-      // TODO: write dyn array for this shit
-
+    } else {
+      fputc(c, target);
     }
-
-    fputc(c, target);
   }
+
+  return 0;
 }
 
 int copy_file(const char *src, char *target)
