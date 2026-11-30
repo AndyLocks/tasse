@@ -36,6 +36,8 @@ target_compile_options(tasse PRIVATE
   -Wstringop-overflow
   -Wuninitialized
   -Wunused
+  -Wmismatched-dealloc
+  -Wfree-nonheap-object
   -fsanitize=address
   -fsanitize=undefined
   >
@@ -53,6 +55,8 @@ target_compile_options(tasse PRIVATE
   -Wstringop-overflow
   -Wuninitialized
   -Wunused
+  -Wmismatched-dealloc
+  -Wfree-nonheap-object
   -fsanitize=address
   -fsanitize=undefined
   >
