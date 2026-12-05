@@ -12,14 +12,14 @@
 
 int main(int argc, char *argv[])
 {
-  if (argc != 3) {
-    printf("Usage: tasse <DIRECTORY> <TARGET>\n");
+  if (argc != 3 && argc != 4) {
+    printf("Usage: tasse <DIRECTORY> <TARGET>\nUsage: tasse <DIRECTORY> <TARGET> <DIR_NAME>\n");
     return 1;
   }
 
   char *src = argv[1];
   char *target = argv[2];
-  char *name = file_name(src);
+  char *name = argc == 3 ? file_name(src) : argv[3];
   char *fullpath [[gnu::cleanup(clean_char)]] =
           file_concat(src, ".tasseignore");
 
