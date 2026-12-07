@@ -11,7 +11,7 @@ struct CharSet {
   size_t count;
   size_t capacity;
   char **array;
-  size_t last_returned;
+  size_t next_to_check;
 };
 
 CharSet *char_set_new(void)
@@ -35,7 +35,7 @@ CharSet *char_set_new(void)
   set->array = array;
   set->count = 0;
   set->capacity = SCAPACITY;
-  set->last_returned = 0;
+  set->next_to_check = 0;
 
   return set;
 }
@@ -62,7 +62,7 @@ static void add(CharSet *set, const char *value)
 
 int char_set_add(CharSet *set, const char *value)
 {
-  if (set->last_returned)
+  if (set->next_to_check)
     return -2;
 
   if ((float)set->count / set->capacity >= 0.75) {
@@ -85,7 +85,7 @@ int char_set_add(CharSet *set, const char *value)
     set->array = new;
     set->capacity = new_capacity;
     set->count = new_set.count;
-    set->last_returned = 0;
+    set->next_to_check = 0;
   }
 
   add(set, value);
@@ -107,14 +107,13 @@ bool char_set_contains(const CharSet *set, char *string)
 
 char *char_set_get_next(CharSet *set)
 {
-  for (size_t i = set->last_returned + 1; i < set->capacity; i++) {
+  for (size_t i; (i = set->next_to_check++) < set->capacity;) {
     if (set->array[i] != nullptr) {
-      set->last_returned = i;
       return set->array[i];
     }
   }
 
-  set->last_returned = 0;
+  set->next_to_check = 0;
 
   return nullptr;
 }
