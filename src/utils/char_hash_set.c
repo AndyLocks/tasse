@@ -105,7 +105,7 @@ bool char_set_contains(const CharSet *set, char *string)
   return false;
 }
 
-extern char *char_set_get_next(CharSet *set)
+char *char_set_get_next(CharSet *set)
 {
   for (size_t i = set->last_returned + 1; i < set->capacity; i++) {
     if (set->array[i] != nullptr) {
@@ -119,7 +119,7 @@ extern char *char_set_get_next(CharSet *set)
   return nullptr;
 }
 
-extern void char_set_free(CharSet *set)
+void char_set_free(CharSet *set)
 {
   if (set == nullptr)
     return;
@@ -128,7 +128,7 @@ extern void char_set_free(CharSet *set)
   free(set);
 }
 
-extern void char_set_free_content(CharSet *set)
+void char_set_free_content(CharSet *set)
 {
   if (set == nullptr)
     return;
@@ -138,7 +138,7 @@ extern void char_set_free_content(CharSet *set)
   }
 }
 
-extern void char_set_free_all(CharSet *set)
+void char_set_free_all(CharSet *set)
 {
   if (set == nullptr)
     return;
@@ -147,7 +147,7 @@ extern void char_set_free_all(CharSet *set)
   char_set_free(set);
 }
 
-extern size_t char_set_count(CharSet *set)
+size_t char_set_count(CharSet *set)
 {
   size_t result = 0;
 
