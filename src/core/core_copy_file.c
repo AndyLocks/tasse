@@ -1,20 +1,12 @@
 #include "../utils/dyn_char_array_all.h"
 #include "../utils/file_names.h"
+#include "../utils/memory.h"
 #include "core.h"
 #include <errno.h>
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
-static void close_file(FILE **file)
-{
-  if (*file == nullptr)
-    return;
-
-  fclose(*file);
-  *file = nullptr;
-}
 
 static void clear_char_array(CharArray **array)
 {

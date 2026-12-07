@@ -15,3 +15,12 @@ void clean_char(char **ptr)
   free(*ptr);
   *ptr = nullptr;
 }
+
+void close_file(FILE **file)
+{
+  if (*file == nullptr)
+    return;
+
+  fclose(*file);
+  *file = nullptr;
+}
