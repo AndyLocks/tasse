@@ -36,6 +36,7 @@ void char_array_add(CharArray *array, char c)
   }
 
   array->array[array->len++] = c;
+  array->array[array->len] = '\0';
 }
 
 char *char_array_get(CharArray *array)
