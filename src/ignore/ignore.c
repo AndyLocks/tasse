@@ -39,12 +39,9 @@ bool ignore(IgnoreSpace *space, const char *name)
 
 void ignore_free(IgnoreSpace *space)
 {
+  if (space == nullptr)
+    return;
+
   free(space->ignore_list);
   free(space);
-}
-
-void ignore_safe_free(IgnoreSpace *space)
-{
-  if (space != nullptr)
-    ignore_free(space);
 }
