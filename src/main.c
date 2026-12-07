@@ -1,6 +1,7 @@
 #include "core/core.h"
 #include "error/io_err.h"
 #include "ignore/ignore.h"
+#include "ignore/ignore_global_space.h"
 #include "ignore/utils/ignore_io.h"
 #include "utils/file_names.h"
 #include "utils/memory.h"
@@ -33,7 +34,7 @@ int main(int argc, char *argv[])
   if (space == nullptr) {
     print_and_exit();
   } else {
-    core_set_space(space);
+    ignore_global_set(space);
   }
 
   struct stat st1, st2;

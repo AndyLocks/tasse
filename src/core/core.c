@@ -2,6 +2,7 @@
 #include "../../src/utils/io.h"
 #include "../../src/utils/memory.h"
 #include "../utils/file_names.h"
+#include "../ignore/ignore_global_space.h"
 #include <dirent.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -10,8 +11,6 @@
 
 typedef struct dirent ENT;
 
-static IgnoreSpace *space = nullptr;
-
 static void close_dir(DIR **dir)
 {
   if (*dir == nullptr)
@@ -19,11 +18,6 @@ static void close_dir(DIR **dir)
 
   closedir(*dir);
   *dir = nullptr;
-}
-
-void core_set_space(IgnoreSpace *_space)
-{
-  space = _space;
 }
 
 int cp(const char *src_path, const char *target_path)
@@ -40,6 +34,8 @@ int cp(const char *src_path, const char *target_path)
 
     return 1;
   }
+
+  IgnoreSpace *space = ignore_global_get();
 
   ENT *entry;
   while ((entry = readdir(dir)) != nullptr) {

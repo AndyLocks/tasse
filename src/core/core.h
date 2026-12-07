@@ -1,8 +1,6 @@
 #pragma once
 #include "../ignore/ignore_all.h"
 
-[[gnu::nonnull, gnu::access(read_only, 1)]]
-extern void core_set_space(IgnoreSpace *space);
 [[gnu::nonnull, gnu::access(read_only, 1), gnu::access(read_write, 2)]]
 extern int copy_file(const char *src, char *target);
 [[gnu::nonnull, gnu::access(read_only, 1), gnu::access(read_only, 2)]]
