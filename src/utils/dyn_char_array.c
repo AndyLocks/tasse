@@ -51,11 +51,19 @@ size_t char_array_len(CharArray *array)
   return array->len;
 }
 
-void char_array_free(CharArray *array)
+void char_array_free_all(CharArray *array)
 {
   if (array == nullptr)
     return;
 
   free(array->array);
+  free(array);
+}
+
+void char_array_free(CharArray *array)
+{
+  if (array == nullptr)
+    return;
+
   free(array);
 }

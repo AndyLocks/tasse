@@ -13,7 +13,7 @@ static void clear_char_array(CharArray **array)
   if (array == nullptr || *array == nullptr)
     return;
 
-  char_array_free(*array);
+  char_array_free_all(*array);
 }
 
 static int normal_copy(FILE *src, FILE *target)

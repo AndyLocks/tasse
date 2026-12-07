@@ -8,7 +8,7 @@ static void clean(CharArray **array)
   if (array == nullptr || *array == nullptr)
     return;
 
-  char_array_free(*array);
+  char_array_free_all(*array);
   *array = nullptr;
 }
 
