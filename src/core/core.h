@@ -7,3 +7,4 @@ extern int copy_file(const char *src, char *target);
 extern int cp(const char *src_path, const char *target_path);
 [[gnu::nonnull, gnu::access(read_only, 1), gnu::access(read_only, 2)]]
 extern int copy_link(const char *src, const char *target);
+extern int list_vars(const char *src);

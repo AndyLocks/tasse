@@ -22,6 +22,7 @@ int main(int argc, char *argv[])
   char *target = argv[2];
 
   if (!strcmp("-l", argv[1])) {
+    return list_vars(target);
   }
 
   char *src = argv[1];
