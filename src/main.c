@@ -3,14 +3,18 @@
 #include "ignore/ignore.h"
 #include "ignore/ignore_global_space.h"
 #include "ignore/utils/ignore_io.h"
+#include "utils/arena/arena.h"
 #include "utils/file_names/file_names.h"
 #include "utils/memory/memory.h"
 #include <assert.h>
 #include <dirent.h>
 #include <stddef.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
+
+#define A(expr) arena_add(arena, expr)
 
 int main(int argc, char *argv[])
 {
@@ -25,10 +29,22 @@ int main(int argc, char *argv[])
     return list_vars(target);
   }
 
-  char *src = argv[1];
-  char *name = argc == 3 ? file_name(src) : argv[3];
-  char *fullpath [[gnu::cleanup(clean_char)]] =
-          file_concat(src, ".tasseignore");
+  Arena *arena [[gnu::cleanup(clean_arena)]] = arena_new();
+
+  char *src;
+  char *name;
+  char *fullpath;
+
+  if (!strcmp("-c", argv[1])) {
+    src = A(file_concat(A(file_concat(getenv("HOME"), ".tasse")), argv[2]));
+    target = argv[3];
+    name = argc == 4 ? file_name(src) : argv[4];
+  } else {
+    src = argv[1];
+    name = argc == 3 ? file_name(src) : argv[3];
+  }
+
+  fullpath = A(file_concat(src, ".tasseignore"));
 
   IgnoreSpace *space [[gnu::cleanup(clean_ignore_space)]] =
           ignore_from_file(fullpath, ioerr_set);
@@ -44,8 +60,7 @@ int main(int argc, char *argv[])
     return 1;
   }
 
-  char *target_fullpath [[gnu::cleanup(clean_char)]] =
-          file_concat(target, name);
+  char *target_fullpath = A(file_concat(target, name));
 
   if (stat(src, &st1) == -1) {
     perror(APP_NAME ": error opening source directory");

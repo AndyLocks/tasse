@@ -24,3 +24,13 @@ void close_file(FILE **file)
   fclose(*file);
   *file = nullptr;
 }
+
+void clean_arena(Arena **arena)
+{
+  if (arena == nullptr || *arena == nullptr)
+    return;
+
+  arena_free(*arena);
+
+  *arena = nullptr;
+}
