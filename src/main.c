@@ -3,8 +3,8 @@
 #include "ignore/ignore.h"
 #include "ignore/ignore_global_space.h"
 #include "ignore/utils/ignore_io.h"
-#include "utils/file_names.h"
-#include "utils/memory.h"
+#include "utils/file_names/file_names.h"
+#include "utils/memory/memory.h"
 #include <assert.h>
 #include <dirent.h>
 #include <stddef.h>

@@ -1,9 +1,9 @@
 #include "../ignore/ignore_global_space.h"
-#include "../utils/char_hash_set.h"
-#include "../utils/dyn_char_array.h"
-#include "../utils/file_names.h"
-#include "../utils/io.h"
-#include "../utils/memory.h"
+#include "../utils/char_hash_set/char_hash_set.h"
+#include "../utils/dyn_char_array/dyn_char_array.h"
+#include "../utils/file_names/file_names.h"
+#include "../utils/io/io.h"
+#include "../utils/memory/memory.h"
 #include "core.h"
 #include <dirent.h>
 #include <stddef.h>

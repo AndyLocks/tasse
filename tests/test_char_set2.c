@@ -1,6 +1,6 @@
-#include "../src/utils/char_hash_set.c"
-#include "../src/utils/char_hash_set.h"
-#include "../src/utils/hash.c"
+#include "../src/utils/char_hash_set/char_hash_set.c"
+#include "../src/utils/char_hash_set/char_hash_set.h"
+#include "../src/utils/hash/hash.c"
 #include <assert.h>
 #include <stddef.h>
 #include <stdio.h>

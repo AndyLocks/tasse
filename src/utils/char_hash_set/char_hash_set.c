@@ -1,5 +1,5 @@
 #include "char_hash_set.h"
-#include "hash.h"
+#include "../hash/hash.h"
 #include <stddef.h>
 #include <stdlib.h>
 #include <string.h>

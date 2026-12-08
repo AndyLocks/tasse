@@ -1,4 +1,4 @@
-#include "../utils/memory.h"
+#include "../utils/memory/memory.h"
 #include "core.h"
 #include <stddef.h>
 #include <stdlib.h>

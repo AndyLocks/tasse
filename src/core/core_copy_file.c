@@ -1,6 +1,6 @@
-#include "../utils/dyn_char_array_all.h"
-#include "../utils/file_names.h"
-#include "../utils/memory.h"
+#include "../utils/dyn_char_array/dyn_char_array_all.h"
+#include "../utils/file_names/file_names.h"
+#include "../utils/memory/memory.h"
 #include "core.h"
 #include <errno.h>
 #include <stddef.h>

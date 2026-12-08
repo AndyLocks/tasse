@@ -1,7 +1,7 @@
 #include "core.h"
-#include "../../src/utils/io.h"
-#include "../../src/utils/memory.h"
-#include "../utils/file_names.h"
+#include "../../src/utils/io/io.h"
+#include "../../src/utils/memory/memory.h"
+#include "../utils/file_names/file_names.h"
 #include "../ignore/ignore_global_space.h"
 #include <dirent.h>
 #include <stdio.h>

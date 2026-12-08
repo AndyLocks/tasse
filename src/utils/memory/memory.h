@@ -1,5 +1,5 @@
 #pragma once
-#include "../ignore/ignore_all.h"
+#include "../../ignore/ignore_all.h"
 #include <stdio.h>
 
 [[gnu::nonnull]]
