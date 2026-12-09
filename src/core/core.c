@@ -41,7 +41,8 @@ int cp(const char *src_path, const char *target_path)
   while ((entry = readdir(dir)) != nullptr) {
     if (!(space == nullptr || !ignore(space, entry->d_name)) ||
         !strcmp(entry->d_name, ".") || !strcmp(entry->d_name, "..") ||
-        !strcmp(entry->d_name, ".tasseignore"))
+        !strcmp(entry->d_name, ".tasseignore") ||
+        !strcmp(entry->d_name, ".git"))
       continue;
 
     char *src_fullpath [[gnu::cleanup(clean_char)]] =
