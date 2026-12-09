@@ -9,7 +9,7 @@ alias t := test
 # Builds all targets if no argument is passed
 [group('cmake')]
 [arg("target", pattern="|debug|release|test-release|debug-release")]
-build target='':
+build target='': (init)
   if [[ -z "{{target}}" || "{{target}}" = "release" ]]; then cmake --build --preset release; fi
   if [[ -z "{{target}}" || "{{target}}" = "debug-release" ]]; then cmake --build --preset debug-release; fi
   if [[ -z "{{target}}" || "{{target}}" = "debug" ]]; then cmake --build --preset debug; fi
