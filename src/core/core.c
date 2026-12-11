@@ -1,8 +1,8 @@
 #include "core.h"
 #include "../../src/utils/io/io.h"
 #include "../../src/utils/memory/memory.h"
-#include "../utils/file_names/file_names.h"
 #include "../ignore/ignore_global_space.h"
+#include "../utils/file_names/file_names.h"
 #include <dirent.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -58,15 +58,17 @@ int cp(const char *src_path, const char *target_path)
       int result = copy_link(src_fullpath, target_fullpath);
 
       if (result == 2)
-        print_errno_and_exit(APP_NAME ": cannot get information about the link [%s]",
+        print_errno_and_exit(APP_NAME
+                             ": cannot get information about the link [%s]",
                              src_fullpath);
 
       if (result == 3)
-        print_errno_and_exit(APP_NAME ": cannot read the link [%s]", src_fullpath);
+        print_errno_and_exit(APP_NAME ": cannot read the link [%s]",
+                             src_fullpath);
 
       if (result == 4)
-        print_errno_and_exit(APP_NAME ": cannot copy the link [%s -> %s]", src_fullpath,
-                             target_fullpath);
+        print_errno_and_exit(APP_NAME ": cannot copy the link [%s -> %s]",
+                             src_fullpath, target_fullpath);
       if (result == 1) {
         fprintf(stderr, APP_NAME ": error allocating buffer\n");
         exit(1);
