@@ -1,4 +1,5 @@
 #include "core.h"
+#include "../../src/utils/colors.h"
 #include "../../src/utils/io/io.h"
 #include "../../src/utils/memory/memory.h"
 #include "../ignore/ignore_global_space.h"
@@ -8,6 +9,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
+#include <unistd.h>
 
 typedef struct dirent ENT;
 
@@ -74,7 +76,12 @@ int cp(const char *src_path, const char *target_path)
         exit(1);
       }
     } else {
-      printf("%s -> %s\n", src_fullpath, target_fullpath);
+      if (isatty(STDOUT_FILENO))
+        printf(SET_FAINT("%s ") SET_GREEN("->") SET_BOLD(" %s\n"), src_fullpath,
+               target_fullpath);
+      else
+        printf("%s %s\n", src_fullpath, target_fullpath);
+
       if (copy_file(src_fullpath, target_fullpath)) {
         fprintf(stderr, APP_NAME ": skipping %s\n", src_fullpath);
       }
