@@ -4,7 +4,9 @@
 #include "ignore/ignore_global_space.h"
 #include "ignore/utils/ignore_io.h"
 #include "utils/arena/arena.h"
+#include "utils/colors.h"
 #include "utils/file_names/file_names.h"
+#include "utils/io/io.h"
 #include "utils/memory/memory.h"
 #include <assert.h>
 #include <dirent.h>
@@ -13,6 +15,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
+#include <unistd.h>
 
 #define A(expr) arena_add(arena, expr)
 
@@ -73,29 +76,57 @@ int main(int argc, char *argv[])
   }
 
   if (st1.st_dev == st2.st_dev && st1.st_ino == st2.st_ino) {
-    fprintf(stderr,
-            APP_NAME
-            ": trying to copy the template [%s] to the template directory [%s]: stopping\n",
-            src, target);
+    if (isatty(STDOUT_FILENO))
+      fprintf(stderr,
+              APP_NAME
+              ": trying to copy the template " SET_BOLD("%s") " to the template directory " SET_BOLD(
+                      "%s") ": " SET_YELLOW("stopping") "\n",
+              src, target);
+    else
+
+      fprintf(stderr,
+              APP_NAME
+              ": trying to copy the template [%s] to the template directory [%s]: stopping\n",
+              src, target);
     return 1;
   }
 
   if (!stat(target_fullpath, &st2)) {
-    fprintf(stderr,
-            APP_NAME ": the target directory [%s] already exists: stopping\n",
-            target_fullpath);
+    if (isatty(STDOUT_FILENO))
+      fprintf(stderr,
+              APP_NAME
+              ": the target directory " SET_BOLD("%s") " " SET_UNDERLINE(
+                      "already exists") ": " SET_YELLOW("stopping") "\n",
+              target_fullpath);
+    else
+      fprintf(stderr,
+              APP_NAME ": the target directory [%s] already exists: stopping\n",
+              target_fullpath);
     return 1;
   }
 
   if (st1.st_dev == st2.st_dev && st1.st_ino == st2.st_ino) {
-    fprintf(stderr,
-            APP_NAME
-            ": the template directory [%s] and the target directory [%s] are the same files: stopping\n",
-            src, target_fullpath);
+    if (isatty(STDOUT_FILENO))
+      fprintf(stderr,
+              APP_NAME
+              ": the template directory " SET_BOLD("%s") " and the target directory " SET_BOLD(
+                      "%s") " are the same files: " SET_YELLOW("stopping") "\n",
+              src, target_fullpath);
+    else
+      fprintf(stderr,
+              APP_NAME
+              ": the template directory [%s] and the target directory [%s] are the same files: stopping\n",
+              src, target_fullpath);
     return 1;
   }
 
   int ret = cp(src, target_fullpath);
+
+  if (ret == 1) {
+    print_errno(APP_NAME ": failed to open the directory named [%s]", src);
+  } else if (ret == 2) {
+    print_errno(APP_NAME ": failed creating directory [%s]", target_fullpath);
+  }
 
   return ret;
 }

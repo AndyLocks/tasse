@@ -2,7 +2,6 @@
 #include "../utils/file_names/file_names.h"
 #include "../utils/memory/memory.h"
 #include "core.h"
-#include <errno.h>
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -128,11 +127,8 @@ static int copy_template(FILE *src, FILE *target)
 int copy_file(const char *src, char *target)
 {
   FILE *source [[gnu::cleanup(close_file)]] = fopen(src, "rb");
-  if (!source) {
-    fprintf(stderr, APP_NAME ": cannot open the file [%s]: %s\n", src,
-            strerror(errno));
+  if (!source)
     return 1;
-  }
 
   bool template = ends_with(target, ".tasse");
   if (template) {
@@ -140,32 +136,17 @@ int copy_file(const char *src, char *target)
   }
 
   FILE *destination [[gnu::cleanup(close_file)]] = fopen(target, "wb");
-  if (!destination) {
-    fprintf(stderr, APP_NAME ": cannot open the file [%s]: %s\n", src,
-            strerror(errno));
-    return 1;
-  }
+  if (!destination)
+    return 2;
 
   if (template) {
-    if (copy_template(source, destination)) {
-      fprintf(stderr, APP_NAME ": error writing to [%s]: %s\n", target,
-              strerror(errno));
+    if (copy_template(source, destination))
+      return 3;
+  } else if (normal_copy(source, destination))
+    return 3;
 
-      return 1;
-    }
-  } else if (normal_copy(source, destination)) {
-    fprintf(stderr, APP_NAME ": error writing to [%s]: %s\n", target,
-            strerror(errno));
-
-    return 1;
-  }
-
-  if (ferror(source)) {
-    fprintf(stderr, APP_NAME ": error reading [%s]: %s\n", src,
-            strerror(errno));
-
-    return 1;
-  }
+  if (ferror(source))
+    return 4;
 
   return 0;
 }
