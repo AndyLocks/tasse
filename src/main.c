@@ -9,7 +9,9 @@
 #include "utils/io/io.h"
 #include "utils/memory/memory.h"
 #include <assert.h>
+#include <bits/getopt_core.h>
 #include <dirent.h>
+#include <getopt.h>
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -18,36 +20,67 @@
 #include <unistd.h>
 
 #define A(expr) arena_add(arena, expr)
+#define USAGE_AND_EXIT()                                                       \
+  __extension__({                                                              \
+    printf("%s", usage_message);                                               \
+    return 0;                                                                  \
+  })
+
+static const struct option long_options[] = {
+  { "help", no_argument, nullptr, 'h' },
+  { "list", no_argument, nullptr, 'l' },
+  { "use-default", no_argument, nullptr, 'c' },
+  { nullptr, 0, nullptr, 0 }
+};
+
+static const char *usage_message =
+        "Usage: tasse <TEMPLATE> <TARGET>\n"
+        "     | tasse <TEMPLATE> <TARGET> <NAME>\n"
+        "     |\n"
+        "     | tasse -c <TEMPLATE> <TARGET>\n"
+        "     | tasse -c <TEMPLATE> <TARGET> <NAME>\n"
+        "     |\n"
+        "     | tasse -l <TEMPLATE>\n";
 
 int main(int argc, char *argv[])
 {
-  if (argc < 3) {
-    printf("Usage: tasse <TEMPLATE> <TARGET>\n     | tasse <TEMPLATE> <TARGET> <NAME>\n     | tasse -l <TEMPLATE>\n");
-    return 1;
-  }
-
-  char *target = argv[2];
-
-  if (!strcmp("-l", argv[1])) {
-    return list_vars(target);
+  int arg;
+  bool list = false;
+  bool use_default = false;
+  for (int i = 0;
+       (arg = getopt_long(argc, argv, "hlc", long_options, nullptr)) != -1;
+       i++) {
+    if (arg == 'h') {
+      if (i == 0)
+        USAGE_AND_EXIT();
+    } else if (arg == 'l')
+      list = true;
+    else if (arg == 'c')
+      use_default = true;
   }
 
   Arena *arena [[gnu::cleanup(clean_arena)]] = arena_new();
 
+  int remains = argc - optind;
   char *src;
-  char *name;
-  char *fullpath;
 
-  if (!strcmp("-c", argv[1])) {
+  if (remains < 1)
+    USAGE_AND_EXIT();
+
+  if (use_default)
     src = A(file_concat(A(file_concat(getenv("HOME"), ".tasse")), argv[2]));
-    target = argv[3];
-    name = argc == 4 ? file_name(src) : argv[4];
-  } else {
-    src = argv[1];
-    name = argc == 3 ? file_name(src) : argv[3];
-  }
+  else
+    src = argv[optind];
 
-  fullpath = A(file_concat(src, ".tasseignore"));
+  if (list)
+    return list_vars(src);
+
+  if (remains < 2)
+    USAGE_AND_EXIT();
+
+  char *target = argv[optind + 1];
+  char *name = remains == 3 ? argv[optind + 2] : file_name(src);
+  char *fullpath = A(file_concat(src, ".tasseignore"));
 
   IgnoreSpace *space [[gnu::cleanup(clean_ignore_space)]] =
           ignore_from_file(fullpath, ioerr_set);
