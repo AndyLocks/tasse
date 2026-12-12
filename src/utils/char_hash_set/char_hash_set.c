@@ -40,10 +40,10 @@ CharSet *char_set_new(void)
   return set;
 }
 
-static void add(CharSet *set, const char *value)
+static int add(CharSet *set, const char *value)
 {
   if (value == nullptr)
-    return;
+    return 0;
 
   size_t index = hash_string(value) & (set->capacity - 1);
   for (size_t i = index;; i++) {
@@ -53,9 +53,9 @@ static void add(CharSet *set, const char *value)
     if (set->array[i] == nullptr) {
       set->array[i] = (char *)value;
       set->count++;
-      break;
+      return 0;
     } else if (!strcmp(set->array[i], value)) {
-      return;
+      return 3;
     }
   }
 }
@@ -63,7 +63,7 @@ static void add(CharSet *set, const char *value)
 int char_set_add(CharSet *set, const char *value)
 {
   if (set->next_to_check)
-    return -2;
+    return 2;
 
   if ((float)set->count / set->capacity >= 0.75) {
     size_t old_capacity = set->capacity;
@@ -88,9 +88,7 @@ int char_set_add(CharSet *set, const char *value)
     set->next_to_check = 0;
   }
 
-  add(set, value);
-
-  return 0;
+  return add(set, value);
 }
 
 bool char_set_contains(const CharSet *set, char *string)

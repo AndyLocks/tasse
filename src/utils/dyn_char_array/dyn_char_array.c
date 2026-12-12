@@ -13,7 +13,7 @@ CharArray *char_array_new()
   if (ca == nullptr)
     return nullptr;
 
-  char *array = malloc(DEFAULT_CAPACITY);
+  char *array = malloc(DEFAULT_CAPACITY * sizeof(char));
 
   if (array == nullptr)
     return nullptr;

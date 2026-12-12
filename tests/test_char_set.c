@@ -51,9 +51,9 @@ int main(void)
     sprintf(aboba, "%s", array[i]);
 
     assert(char_set_add(set, aboba) == 0);
-    assert(char_set_add(set, aboba) == 0);
-    assert(char_set_add(set, aboba) == 0);
-    assert(char_set_add(set, aboba) == 0);
+    assert(char_set_add(set, aboba) == 3);
+    assert(char_set_add(set, aboba) == 3);
+    assert(char_set_add(set, aboba) == 3);
 
     assert(char_set_count(set) == i + 1);
   }

@@ -85,7 +85,8 @@ static int print_vars(const char *file, CharSet *set)
 
             memcpy(new, char_array_get(array), size);
 
-            char_set_add(set, new);
+            if (char_set_add(set, new) == 3)
+              free(new);
           }
           break;
         }
