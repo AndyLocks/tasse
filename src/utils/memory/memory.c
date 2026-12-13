@@ -34,3 +34,13 @@ void clean_arena(Arena **arena)
 
   *arena = nullptr;
 }
+
+void clean_ptr(void **ptr)
+{
+  if (ptr == nullptr || *ptr == nullptr)
+    return;
+
+  free(*ptr);
+
+  *ptr = nullptr;
+}

@@ -8,3 +8,4 @@ extern void clean_ignore_space(IgnoreSpace **space);
 extern void clean_char(char **ptr);
 extern void close_file(FILE **file);
 extern void clean_arena(Arena **arena);
+extern void clean_ptr(void **ptr);
