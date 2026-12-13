@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Illia <jandylokc@gmail.com>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #include "../src/error/io_err.c"
 #include "../src/ignore/ignore.c"
 #include "../src/ignore/utils/ignore_io.c"

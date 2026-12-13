@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Illia <jandylokc@gmail.com>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #include "../src/utils/dyn_char_array/dyn_char_array.c"
 #include "../src/utils/dyn_char_array/dyn_char_array_all.h"
 #include <assert.h>

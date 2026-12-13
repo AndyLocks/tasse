@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Illia <jandylokc@gmail.com>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #include "../src/utils/char_hash_set/char_hash_set.c"
 #include "../src/utils/char_hash_set/char_hash_set.h"
 #include "../src/utils/hash/hash.c"

@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Illia <jandylokc@gmail.com>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 #include "core.h"
 #include "../../src/utils/colors.h"
 #include "../../src/utils/io/io.h"

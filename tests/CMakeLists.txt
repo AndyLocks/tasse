@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Illia <jandylokc@gmail.com>
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 file(GLOB_RECURSE TESTS CONFIGURE_DEPENDS
   "${CMAKE_CURRENT_SOURCE_DIR}/*.c"
 )
