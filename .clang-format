@@ -2,6 +2,9 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
+# Based on: https://git.kernel.org/pub/scm/linux/kernel/git/vegard/linux.git/tree/.clang-format
+# License: GPL-2.0
+#
 # clang-format configuration file. Intended for clang-format >= 11.
 #
 # For more information, see:
