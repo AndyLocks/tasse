@@ -238,7 +238,7 @@ int main(int argc, char *argv[])
     if (!pid) {
       execlp(editor, editor, path, nullptr);
       print_errno("Error executing %s", editor);
-      _exit(127);
+      exit(127);
     }
 
     if (pid < 0) {
