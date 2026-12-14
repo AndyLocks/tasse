@@ -14,6 +14,14 @@ foreach(TEST IN LISTS TESTS)
     DEBUG
     APP_NAME="${PROJECT_NAME}${TEST_NAME}"
   )
+  target_compile_options("${TEST_NAME}" PRIVATE
+    -fsanitize=address,undefined
+    -fno-omit-frame-pointer
+    -g
+  )
+  target_link_options("${TEST_NAME}" PRIVATE
+    -fsanitize=address,undefined
+  )
   add_test(
     NAME "${TEST_NAME}"
     COMMAND $<TARGET_FILE:${TEST_NAME}>

@@ -40,7 +40,7 @@ int main(void)
 {
   space = ignore_from_file("test_ignore/1", ioerr_set);
   aboba();
-  free(space);
+  ignore_free(space);
 
   space = ignore_from_file("test_ignore/2", ioerr_set);
   assert(ignore(space, "aboba"));
@@ -48,36 +48,36 @@ int main(void)
   assert(ignore(space, "digga"));
   assert(ignore(space, "da"));
   aboba();
-  free(space);
+  ignore_free(space);
 
   space = ignore_from_file("test_ignore/3", ioerr_set);
   aboba();
-  free(space);
+  ignore_free(space);
 
   space = ignore_from_file("test_ignore/4", ioerr_set);
   aboba();
-  free(space);
+  ignore_free(space);
 
   space = ignore_from_file("test_ignore/5", ioerr_set);
   assert(ignore(space, "README.md"));
   aboba();
-  free(space);
+  ignore_free(space);
 
   space = ignore_from_file("test_ignore/6", ioerr_set);
   assert(!ignore(space, "aboba"));
   assert(!ignore(space, "a"));
   assert(!ignore(space, "abobaaboba\n"));
-  free(space);
+  ignore_free(space);
 
   space = ignore_from_file("test_ignore/7", ioerr_set);
   assert(!ignore(space, "aboba"));
   assert(ignore(space, "a"));
   assert(!ignore(space, "abobaaboba\n"));
-  free(space);
+  ignore_free(space);
 
   space = ignore_from_file("test_ignore/8", ioerr_set);
   assert(!ignore(space, "3"));
-  free(space);
+  ignore_free(space);
 
   return 0;
 }

@@ -14,32 +14,35 @@ bool ignore(IgnoreSpace *space, const char *name)
 
   char *list = space->ignore_list;
 
-  for (int i = 0;;) {
-    // Compare each letter; if it is \0 -> jump to the conclussion
-    if (name[i] != '\0' && list[i] != name[i]) {
-      // Jump to the next name in the list
-      while (list[i] != '\n') {
-        if (list[i++] == '\0') {
-          return false;
-        }
-      }
+  for (; *list == '\n'; list += 1)
+    ;
 
-      for (; list[i] == '\n'; i++)
-        ;
-
-      list = list + i;
-      i = 0;
-
-      continue;
-    }
-
-    if (name[i] == '\n' && list[i] == '\n')
+  for (size_t i = 0;;) {
+    if (name[i] == '\n')
       return false;
 
-    if (list[i] == '\n' || list[i] == '\0')
-      return true;
+    if (list[i] == name[i]) {
+      if (name[i] == '\0')
+        return true;
 
-    i++;
+      i++;
+      continue;
+    } else {
+      if (name[i] == '\0' && list[i] == '\n')
+        return true;
+    }
+
+    // Skip part. If the strings are equal, this code is unreachable
+    while (list[i] != '\n') {
+      if (list[i++] == '\0')
+        return false;
+    }
+
+    for (; list[i] == '\n'; i++)
+      ;
+
+    list += i;
+    i = 0;
   }
 }
 
