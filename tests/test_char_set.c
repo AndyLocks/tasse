@@ -53,8 +53,9 @@ int main(void)
   assert(!char_set_count(set));
 
   for (size_t i = 0; i < sizeof(array) / sizeof(char *); i++) {
-    char *aboba = malloc(sizeof(char) * strlen(array[i]));
-    sprintf(aboba, "%s", array[i]);
+    size_t len = strlen(array[i]) + 1;
+    char *aboba = malloc(sizeof(char) * len);
+    strcpy(aboba, array[i]);
 
     assert(char_set_add(set, aboba) == 0);
     assert(char_set_add(set, aboba) == 3);
