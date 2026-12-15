@@ -15,12 +15,26 @@ foreach(TEST IN LISTS TESTS)
     APP_NAME="${PROJECT_NAME}${TEST_NAME}"
   )
   target_compile_options("${TEST_NAME}" PRIVATE
+    $<$<CONFIG:Debug>:
     -fsanitize=address,undefined
     -fno-omit-frame-pointer
-    -g
+    -g3
+    -O0
+    >
+
+    $<$<CONFIG:DRelease>:
+    -fsanitize=address,undefined
+    -fno-omit-frame-pointer
+    -O3
+    >
+
+    $<$<CONFIG:Release>:
+    -O3
+    >
   )
   target_link_options("${TEST_NAME}" PRIVATE
-    -fsanitize=address,undefined
+    $<$<CONFIG:Debug>:-fsanitize=address,undefined>
+    $<$<CONFIG:DRelease>:-fsanitize=address,undefined>
   )
   add_test(
     NAME "${TEST_NAME}"
