@@ -53,9 +53,6 @@ static int add(CharSet *set, const char *value)
 
   size_t index = hash_string(value) & (set->capacity - 1);
   for (size_t i = index;; i++) {
-    if (i >= set->capacity)
-      i = 0;
-
     if (set->array[i] == nullptr) {
       set->array[i] = (char *)value;
       set->count++;
@@ -63,6 +60,9 @@ static int add(CharSet *set, const char *value)
     } else if (!strcmp(set->array[i], value)) {
       return 3;
     }
+
+    if (i >= set->capacity)
+      i = 0;
   }
 }
 
@@ -71,11 +71,11 @@ int char_set_add(CharSet *set, const char *value)
   if (set->next_to_check)
     return 2;
 
-  if ((float)set->count / set->capacity >= 0.75) {
+  if (set->count + 1 > set->capacity * 0.75) {
     size_t old_capacity = set->capacity;
     size_t new_capacity = GROW_CAPACITY(old_capacity);
 
-    char **new = malloc(sizeof(char *) * new_capacity);
+    char **new = calloc(new_capacity, sizeof(char *));
 
     if (new == nullptr)
       return 1;
