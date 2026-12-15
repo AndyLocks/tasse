@@ -16,7 +16,7 @@
 
 static void clean(CharSet **set)
 {
-  if (set == nullptr)
+  if (set == nullptr || *set == nullptr)
     return;
 
   char_set_free_all(*set);
