@@ -10,12 +10,12 @@
 #include "ignore/ignore.h"
 #include "ignore/ignore_global_space.h"
 #include "ignore/utils/ignore_io.h"
-#include "utils/arena/arena.h"
 #include "utils/char_hash_set/char_hash_set.h"
 #include "utils/colors.h"
 #include "utils/dyn_char_array/dyn_char_array.h"
 #include "utils/file_names/file_names.h"
 #include "utils/io/io.h"
+#include "utils/ltjar/ltjar.h"
 #include "utils/memory/memory.h"
 #include <assert.h>
 #include <bits/getopt_core.h>
@@ -30,7 +30,8 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
-#define A(expr) arena_add(arena, expr)
+#define jarloc(size) ltjar_alloc(jar, size)
+#define jaradd(ptr) ltjar_addpr(jar, ptr)
 #define USAGE_AND_EXIT()                                                       \
   __extension__({                                                              \
     printf("%s", usage_message);                                               \
@@ -103,7 +104,7 @@ int main(int argc, char *argv[])
       use_default = true;
   }
 
-  Arena *arena [[gnu::cleanup(clean_arena)]] = arena_new();
+  LTJar *jar [[gnu::cleanup(clean_ltjar)]] = ltjar_new();
 
   int remains = argc - optind;
   char *src;
@@ -112,7 +113,7 @@ int main(int argc, char *argv[])
     USAGE_AND_EXIT();
 
   if (use_default)
-    src = A(file_concat(A(file_concat(getenv("HOME"), ".tasse")), argv[2]));
+    src = jaradd(file_concat(jaradd(file_concat(getenv("HOME"), ".tasse")), argv[2]));
   else
     src = argv[optind];
 
@@ -124,7 +125,7 @@ int main(int argc, char *argv[])
 
   char *target = argv[optind + 1];
   char *name = remains == 3 ? argv[optind + 2] : file_name(src);
-  char *fullpath = A(file_concat(src, ".tasseignore"));
+  char *fullpath = jaradd(file_concat(src, ".tasseignore"));
 
   IgnoreSpace *space [[gnu::cleanup(clean_ignore_space)]] =
           ignore_from_file(fullpath, ioerr_set);
@@ -140,7 +141,7 @@ int main(int argc, char *argv[])
     return 1;
   }
 
-  char *target_fullpath = A(file_concat(target, name));
+  char *target_fullpath = jaradd(file_concat(target, name));
 
   if (stat(src, &st1) == -1) {
     perror(APP_NAME ": error opening source directory");

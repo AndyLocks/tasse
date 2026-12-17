@@ -31,16 +31,6 @@ void close_file(FILE **file)
   *file = nullptr;
 }
 
-void clean_arena(Arena **arena)
-{
-  if (arena == nullptr || *arena == nullptr)
-    return;
-
-  arena_free(*arena);
-
-  *arena = nullptr;
-}
-
 void clean_ptr(void **ptr)
 {
   if (ptr == nullptr || *ptr == nullptr)
