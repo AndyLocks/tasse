@@ -44,7 +44,7 @@ clean:
 # Add the binary to PATH: source <(just env)
 [arg("target", pattern="debug|release|test-release|debug-release")]
 env target='release':
-  if [[ "{{target}}" = "release" || "{{target}}" = "debug-release" || "{{target}}" = "debug" || "{{target}}" = "test-release" ]]; then echo 'export PATH="{{justfile_directory()}}/build/{{target}}:$PATH"'; fi
+  echo 'export PATH="{{justfile_directory()}}/build/{{target}}:$PATH"'
 
 # Just init it, build, and test it
 [group('cmake')]
