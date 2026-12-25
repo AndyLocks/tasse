@@ -13,28 +13,48 @@ alias t := test
 # Builds all targets if no argument is passed
 [group('cmake')]
 [arg("target", pattern="|debug|release|test-release|debug-release")]
-build target='': (init)
-  if [[ -z "{{target}}" || "{{target}}" = "release" ]]; then cmake --build --preset release; fi
-  if [[ -z "{{target}}" || "{{target}}" = "debug-release" ]]; then cmake --build --preset debug-release; fi
-  if [[ -z "{{target}}" || "{{target}}" = "debug" ]]; then cmake --build --preset debug; fi
-  if [[ -z "{{target}}" || "{{target}}" = "test-release" ]]; then cmake --build --preset test-release; fi
+build target='': (init target)
+  #!/bin/env sh
+
+  if [[ -n "{{target}}" ]]; then
+    cmake --build --preset "{{target}}"
+  else
+    cmake --build --preset release
+    cmake --build --preset debug-release
+    cmake --build --preset debug
+    cmake --build --preset test-release
+  fi
+
 
 # Builds all targets and runs all tests if no argument is passed
 [group('cmake')]
 [arg("target", pattern="|debug|test-release|debug-release")]
 test target='': (build target)
-  if [[ -z "{{target}}" || "{{target}}" = "debug" ]]; then ctest --output-on-failure --preset debug; fi
-  if [[ -z "{{target}}" || "{{target}}" = "test-release" ]]; then ctest --output-on-failure --preset test-release; fi
-  if [[ -z "{{target}}" || "{{target}}" = "debug-release" ]]; then ctest --output-on-failure --preset debug-release; fi
+  #!/bin/env sh
+
+  if [[ -n "{{target}}" ]]; then
+    ctest --output-on-failure --preset "{{target}}"
+  else
+    ctest --output-on-failure --preset debug
+    ctest --output-on-failure --preset test-release
+    ctest --output-on-failure --preset debug-release
+  fi
 
 # Init the build directory and all presets
 [group('cmake')]
-init:
+[arg("target", pattern="|debug|release|test-release|debug-release")]
+init target='':
+  #!/bin/env sh
+
   cmake -B build -S .
-  cmake --preset release
-  cmake --preset debug-release
-  cmake --preset debug
-  cmake --preset test-release
+  if [[ -n "{{target}}" ]]; then
+    cmake --preset "{{target}}"
+  else
+    cmake --preset release
+    cmake --preset debug-release
+    cmake --preset debug
+    cmake --preset test-release
+  fi
 
 # Remove the build directory
 [group('cmake')]
