@@ -1,4 +1,4 @@
-[![release](https://img.shields.io/badge/v0.0.1-a6e3a1?style=for-the-badge&labelColor=1e1e2e&logoColor=a6e3a1&label=release)](https://github.com/AndyLocks/tasse/releases/tag/tasse-v0.0.1)
+[![release](https://img.shields.io/badge/v0.0.1-a6e3a1?style=for-the-badge&labelColor=1e1e2e&logoColor=a6e3a1&label=release)](https://github.com/AndyLocks/tasse/releases/tag/v0.0.1)
 [![gpl](https://img.shields.io/badge/gpl-f9e2af?style=for-the-badge&label=license&labelColor=1e1e2e)](https://github.com/AndyLocks/tasse/blob/master/LICENSES/GPL-3.0-or-later.txt)
 [![gpl](https://img.shields.io/badge/AUR-89b4fa?style=for-the-badge&labelColor=1e1e2e&logo=archlinux&logoColor=cdd6f4)](https://aur.archlinux.org/packages/tasse)
 
@@ -73,3 +73,19 @@ tasse [FLAGS] <TEMPLATE> <TARGET> <NAME>
 ## Files with `.tasse` extension
 
 Files with the `.tasse` extension appear in the result directory without this extension. The `{[VAR]}` syntax is replaced with values from the `tasse` environment. Using the `-i` flag allows you to edit these variables interactively with the editor specified in the `$EDITOR` variable.
+
+# Build
+
+```sh
+just build release
+```
+
+or
+
+```sh
+cmake -B build -S .
+cmake --preset release
+cmake --build --preset release
+```
+
+Bin: `build/release/tasse`
