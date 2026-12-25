@@ -2,7 +2,7 @@
 [![gpl](https://img.shields.io/badge/gpl-f9e2af?style=for-the-badge&label=license&labelColor=1e1e2e)](https://github.com/AndyLocks/tasse/blob/master/LICENSES/GPL-3.0-or-later.txt)
 [![gpl](https://img.shields.io/badge/AUR-89b4fa?style=for-the-badge&labelColor=1e1e2e&logo=archlinux&logoColor=cdd6f4)](https://aur.archlinux.org/packages/tasse)
 
-Allows copying templates, replacing desired content with desired values.
+Allows applying templates, replacing desired content with desired values.
 
 # Quick start
 
@@ -49,6 +49,27 @@ This uses the template, creating a new directory `target` with changes provided 
 tasse template . target
 ```
 
-- `file2` is ignored, since it is mentioned in the `.tasseignore` file.
-- `file3.tasse` is a template file containing the `{[USER]}` syntax, which is then replaced with a value taken from the `tasse` environment. This can be changed: `USER=new tasse template . target`
-- `file` is copied as is, with no changes.
+- `file2` is ignored, since it is listed in the `.tasseignore` file.
+- `file3.tasse` is a template file containing the `{[USER]}` syntax, which is replaced with a value taken from the `tasse` environment. This can be changed: `USER=new tasse template . target`
+- `file` is copied as is, without changes.
+
+# CLI
+
+```
+tasse [FLAGS] <TEMPLATE> <TARGET>
+tasse [FLAGS] <TEMPLATE> <TARGET> <NAME>
+```
+
+- `<TEMPLATE>`: path to the template.
+- `<TARGET>`: the directory where the result of applying the template is placed.
+- `<NAME>`: the name of the result (by default, it is the name of the template `<TEMPLATE>`).
+
+## Flags
+
+- `-c` `--use-default`: use the `~/.tasse` directory instead of the current (`$PWD`) directory for template searching.
+- `-l` `--list`: list all variables in the `<TEMPLATE>`.
+- `-i` `--input`: use `$EDITOR` (vi by default, if no `$EDITOR` is provided in the environment) for editing variables in the template while applying it.
+
+## Files with `.tasse` extension
+
+Files with the `.tasse` extension appear in the result directory without this extension. The `{[VAR]}` syntax is replaced with values from the `tasse` environment. Using the `-i` flag allows you to edit these variables interactively with the editor specified in the `$EDITOR` variable.
